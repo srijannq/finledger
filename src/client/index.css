@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #080A0D;
+  --bg-surface: #0F1217;
+  --bg-elevated: #161B22;
+  --bg-hover: #1C222B;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #F4F6F8;
+  --text-secondary: #9BA5B4;
+  --text-muted: #737F91;
+  --accent-income: #10B981;
+  --accent-expense: #F43F5E;
+  --accent-warning: #F59E0B;
+
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* 3-step body scale */
+  --text-heading: 1.125rem; /* 18px */
+  --text-body: 0.9375rem;   /* 15px */
+  --text-sm: 0.8125rem;     /* 13px */
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.surface-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+.btn-transition {
+  transition-property: background-color, border-color, color, opacity, transform;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bar-transition {
+  transition-property: width, height, opacity, fill;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes top-loader-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.top-loader-bar {
+  background: linear-gradient(90deg, transparent 0%, #10B981 35%, #34D399 65%, transparent 100%);
+  animation: top-loader-slide 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(105deg, #161B22 25%, #232B38 50%, #161B22 75%);
+  background-size: 220% 100%;
+  animation: skeleton-shimmer 1.45s ease-in-out infinite;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: page-enter 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes content-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content-reveal {
+  animation: content-reveal 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes bar-rise {
+  from {
+    transform: scaleY(0);
+    opacity: 0.2;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.bar-rise {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: bar-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes chart-bar-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scaleY(0.86);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scaleY(1);
+  }
+}
+
+.chart-bar-pulse {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: chart-bar-pulse 1.25s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-transition,
+  .bar-transition {
+    transition-duration: 0.01ms !important;
+  }
+
+  .page-enter,
+  .content-reveal,
+  .bar-rise,
+  .skeleton-shimmer,
+  .chart-bar-pulse,
+  .top-loader-bar {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}

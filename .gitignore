@@ -1,0 +1,31 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Cloudflare / Wrangler local state & secrets
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# Local databases & logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+npm-debug.log*
+
+# OS metadata
+.DS_Store
+Thumbs.db

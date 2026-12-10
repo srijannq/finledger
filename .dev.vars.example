@@ -1,0 +1,12 @@
+# Copy this file to `.dev.vars` for local Wrangler development.
+# NEVER commit `.dev.vars` or put real secrets in `wrangler.jsonc`.
+# In production, store these as encrypted Worker Secrets via:
+#   npx wrangler secret put GEMINI_API_KEY
+#   npx wrangler secret put EMERGENCY_RESET_KEY
+
+# Optional: enables Gemini 3.5 Flash-Lite + Gemini Decision 1 screenshot extraction & categorization
+# (falls back to Cloudflare Workers AI if unset)
+GEMINI_API_KEY=
+
+# Optional temporary recovery key if both password and recovery code are lost
+EMERGENCY_RESET_KEY=
